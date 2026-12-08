@@ -1,7 +1,5 @@
 # Core Defense — x86 v1.3 (Assembly, DOS)
 
-**Atualização de jogabilidade — 27/11/2026.** Consulte `LEIA-ME-ATUALIZACAO.md` e `RELATORIO_TESTES.md` para as alterações e os limites de validação.
-
 Tower defense dentro do computador, escrito em Assembly x86 de 16 bits (modo real, DOS), montado com NASM.
 São seis fases, cada uma dentro de uma peça (Teclado, RAM, HD, SSD, GPU, CPU), com regras derivadas da versão web e ajustes de jogabilidade desta revisão x86.
 
@@ -11,13 +9,13 @@ O código está dividido em quatro partes, uma por pessoa do grupo. O `main.asm`
 
 | Arquivo | Dono | O que tem | Linhas |
 | --- | --- | --- | --- |
-| `main.asm` | Pessoa 2 | Motor e fluxo: loop, estados, teclado, som, pontos, ondas; inclui os outros arquivos | 1298 |
-| `defs.inc` | Pessoa 2 | Constantes e contratos comuns: structs, estados, bits das regras, macros de desenho | 187 |
-| `graficos.asm` | Pessoa 1 | Vídeo, primitivas de desenho, sprites, texto, mapas e todas as telas | 2588 |
-| `inimigos.asm` | Pessoa 3 | Rotas, inimigos, ondas, pipeline da CPU e os 6 chefes | 833 |
-| `torres_mapas.asm` | Pessoa 4 | Torres, combate, tiro do núcleo, habilidades e elementos do mapa | 1004 |
+| `main.asm` | Felipe | Motor e fluxo: loop, estados, teclado, som, pontos, ondas; inclui os outros arquivos | 1298 |
+| `defs.inc` | Felipe | Constantes e contratos comuns: structs, estados, bits das regras, macros de desenho | 187 |
+| `graficos.asm` | Pedro | Vídeo, primitivas de desenho, sprites, texto, mapas e todas as telas | 2588 |
+| `inimigos.asm` | Victor | Rotas, inimigos, ondas, pipeline da CPU e os 6 chefes | 833 |
+| `torres_mapas.asm` | Cadu | Torres, combate, tiro do núcleo, habilidades e elementos do mapa | 1004 |
 | `data.inc` | gerado | Paleta, sprites, fonte, mapas, rotas, ondas e o registro de cada fase e chefe | — |
-| `gen_data.py` + `gamedata.json` | Pessoas 1 e 3 | Gerador do `data.inc` | — |
+| `gen_data.py` + `gamedata.json` | Pedro e Victor | Gerador do `data.inc` | — |
 | `CORE.COM` | — | Executável DOS atualizado (45.679 bytes; teste DOSBox pendente) | — |
 | `JOGAR.bat` / `dosbox-core.conf` | — | Atalho do Windows e configuração do DOSBox | — |
 
@@ -129,14 +127,3 @@ O jogo desenha num back buffer de 160×120 em outro segmento, e o `blit` copia c
 | Tabelas de salto | Estados do jogo: `jmp [key_tab+bx]` e `call [rnd_tab+bx]` |
 | Pipeline (fase CPU) | 5 estágios, parada no EX e bolha causada pelo Vírus |
 
-## Diferenças em relação à versão web
-
-- A lógica roda a 18,2 quadros por segundo (relógio da BIOS) em vez de 20.
-- Não tem mouse; tudo é pelo teclado.
-- O menu tem a opção SAIR, que volta ao DOS.
-- Fases vencidas ficam marcadas com OK até fechar o jogo; não há salvamento em disco.
-- As durações estão em quadros: como o x86 roda a 18,2 quadros/s, cargas e habilidades duram cerca de 10% a mais que na web.
-
-
-## V1.4 — Sprite PATCH
-Espada vertical 8×8, com lâmina prateada, guarda e cabo marrom, no HUD e guia. Nenhuma alteração de regras ou velocidades.
