@@ -1,4 +1,4 @@
-# Core Defense — x86 v1.3 (Assembly, DOS)
+# Core Defense — x86 v1.4 (Assembly, DOS)
 
 Tower defense dentro do computador, escrito em Assembly x86 de 16 bits (modo real, DOS), montado com NASM.
 São seis fases, cada uma dentro de uma peça (Teclado, RAM, HD, SSD, GPU, CPU), com regras derivadas da versão web e ajustes de jogabilidade desta revisão x86.
@@ -16,8 +16,13 @@ O código está dividido em quatro partes, uma por pessoa do grupo. O `main.asm`
 | `torres_mapas.asm` | Cadu | Torres, combate, tiro do núcleo, habilidades e elementos do mapa | 1004 |
 | `data.inc` | gerado | Paleta, sprites, fonte, mapas, rotas, ondas e o registro de cada fase e chefe | — |
 | `gen_data.py` + `gamedata.json` | Pedro e Victor | Gerador do `data.inc` | — |
-| `CORE.COM` | — | Executável DOS atualizado (45.679 bytes; teste DOSBox pendente) | — |
+| `CORE.COM` | — | Executável DOS da v1.4 (45.679 bytes) | — |
 | `JOGAR.bat` / `dosbox-core.conf` | — | Atalho do Windows e configuração do DOSBox | — |
+| `COMPILAR.bat` / `COMPILAR.sh` | — | Compilam o `CORE.COM` com NASM (Windows / Linux) | — |
+| `VERIFICAR.sh` / `tools/` | — | Verificação opcional com GNU binutils e testes de regressão | — |
+| `LEIA-ME-ATUALIZACAO.md` / `RELATORIO_TESTES.md` | — | Notas da versão e relatório de testes | — |
+| `SHA256SUMS.txt` | — | Checksums dos arquivos principais | — |
+| `PREVIA_GUIA.png` | — | Prévia da tela do guia do jogo | — |
 
 ## Como jogar
 
@@ -29,6 +34,8 @@ O `CORE.COM` é um programa DOS de 16 bits. O Windows de 64 bits não roda esse 
 Sem o arquivo de configuração: abra o DOSBox, digite `mount c C:\caminho\da\pasta`, depois `c:` e `CORE`. Nesse caso aperte **Ctrl+F12** algumas vezes para dar mais velocidade ao emulador; sem isso o jogo fica lento.
 
 **Observação:** a versão web anterior não foi atualizada por este pacote.
+
+**v1.4 (Sprite PATCH):** a espada do HUD e do guia passou a ser um sprite vertical 8×8 (lâmina prateada, guarda e cabo marrom). Nenhuma regra ou velocidade mudou.
 
 ## Controles
 
@@ -81,6 +88,8 @@ O dano do ZERO-DAY (20) é a vida inteira do núcleo: na última fase o chefe n�
 ```
 nasm -f bin main.asm -o CORE.COM
 ```
+
+Ou use `COMPILAR.bat` (Windows) / `COMPILAR.sh` (Linux), que fazem o mesmo e preservam o `CORE.COM` anterior se der erro.
 
 Todos os `.asm`, o `defs.inc` e o `data.inc` precisam estar na mesma pasta. Para regerar os dados a partir da arte: `python3 gen_data.py`.
 
